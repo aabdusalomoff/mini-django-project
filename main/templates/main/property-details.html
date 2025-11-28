@@ -1,0 +1,108 @@
+{% extends "main/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <span class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <a href="{% url 'properties' %}">Properties</a> / {{ house.title }}</span>
+          <h3>{{ house.title }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="single-property section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="main-image">
+            <img src="{{ house.image.url }}" alt="{{ house.title }}">
+          </div>
+          <div class="main-content">
+            <span class="category">{{ house.category.name }}</span>
+            <h4>{{ house.title }}</h4>
+            <p>{{ house.desc }}</p>
+          </div> 
+          <div class="accordion" id="accordionExample">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Best useful links ?
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  Get the best villa website template in HTML CSS and Bootstrap for your business.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  How does this work ?
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  Contact our agents for more detailed information about this property.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  Why is Villa the best ?
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  We provide the best properties with excellent service and competitive prices.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="info-table">
+            <ul>
+              <li>
+                <img src="{% static 'assets/images/info-icon-01.png' %}" alt="" style="max-width: 52px;">
+                <h4>{{ house.area }} m2<br><span>Total Flat Space</span></h4>
+              </li>
+              <li>
+                <img src="{% static 'assets/images/info-icon-02.png' %}" alt="" style="max-width: 52px;">
+                <h4>Contract<br><span>Contract Ready</span></h4>
+              </li>
+              <li>
+                <img src="{% static 'assets/images/info-icon-03.png' %}" alt="" style="max-width: 52px;">
+                <h4>Payment<br><span>Payment Process</span></h4>
+              </li>
+              <li>
+                <img src="{% static 'assets/images/info-icon-04.png' %}" alt="" style="max-width: 52px;">
+                <h4>Safety<br><span>24/7 Under Control</span></h4>
+              </li>
+            </ul>
+          </div>
+          <div class="info-table">
+            <ul>
+              <li>Bedrooms: <span>{{ house.bedroom }}</span></li>
+              <li>Bathrooms: <span>{{ house.bathroom }}</span></li>
+              <li>Area: <span>{{ house.area }} m2</span></li>
+              <li>Floor: <span>{{ house.floor }}</span></li>
+              <li>Parking: <span>{{ house.parking }} spots</span></li>
+              <li>Rooms: <span>{{ house.room }}</span></li>
+            </ul>
+          </div>
+          <div class="main-button">
+            <a href="{% url 'contact' %}"><i class="fa fa-calendar"></i> Schedule a visit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
